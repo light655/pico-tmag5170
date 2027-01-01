@@ -2,3 +2,9 @@
 GENERATE_HTML           = NO
 GENERATE_XML            = YES
 XML_PROGRAMLISTING      = NO
+
+# m.css options. The ##! prefix hides them from Doxygen itself.
+##! M_LINKS_NAVBAR1     = "<a href=\"index.html#examples\">Examples</a>" \
+##!                       classTMAG5170
+# GoatCounter web analytics
+##! M_HTML_HEADER       = "<script data-goatcounter=\"https://light655.goatcounter.com/count\" async src=\"https://gc.zgo.at/count.js\"></script>"
