@@ -28,11 +28,11 @@ TMAG5170::TMAG5170(void) {
  * @param spi_mosi_pin SPI MOSI GPIO pin number.
  * @param spi_miso_pin SPI MISO GPIO pin number.
  * @param spi_cs_pin SPI CS GPIO pin number.
- * @param buadrate Baudrate in Hz. The TMAG5170 supports up to 10 MHz SPI baudrate.
+ * @param baudrate Baudrate in Hz. The TMAG5170 supports up to 10 MHz SPI baudrate.
  */
-void TMAG5170::attachSPI(spi_inst_t *spi, uint spi_sck_pin, uint spi_mosi_pin, uint spi_miso_pin, uint spi_cs_pin, uint buadrate) {
+void TMAG5170::attachSPI(spi_inst_t *spi, uint spi_sck_pin, uint spi_mosi_pin, uint spi_miso_pin, uint spi_cs_pin, uint baudrate) {
     this->spi = spi;                    // set spi instance class variable
-    spi_init(spi, buadrate);
+    spi_init(spi, baudrate);
     spi_set_format(spi, 8, SPI_CPOL_0, SPI_CPHA_0, SPI_MSB_FIRST);
 
     gpio_set_function(spi_sck_pin, GPIO_FUNC_SPI);
@@ -163,7 +163,7 @@ uint16_t TMAG5170::readERRORSTAT(void) {
 }
 
 /**
- * @brief Initialise TMAG5170, clear the CFG_REST bit and reads the version of the device.
+ * @brief Initialise TMAG5170, clear the CFG_RESET bit and reads the version of the device.
  * 
  * @return Version of the device, A1 or A2.
  */
